@@ -1,1 +1,72 @@
 # BC-Smartphone
+
+Custom BC Gaming smartphone replacement for FiveM. V1 targets QBCore and uses oxmysql, ox_lib, ox_inventory, and NUI.
+
+## Included in V1
+- Custom BC Gaming phone shell and home screen
+- `/phone` command and configurable key mapping
+- Phone item requirement through ox_inventory
+- QBCore character phone number display
+- SMS between online players with persisted message history
+- Saved contacts
+- Basic call signaling (ring, answer, hang up)
+- GPS waypoint from coordinates
+- Camera capture through optional `screenshot-basic`
+- Persistent wallpaper and ringtone settings
+- Job-routed police, EMS, mechanic, and taxi service requests
+- SQL schema and configuration
+
+## Dependencies
+Required and started before this resource:
+- `qb-core`
+- `ox_lib`
+- `oxmysql`
+- `ox_inventory`
+
+Optional:
+- `screenshot-basic` for camera capture
+
+This resource is a replacement UI/resource. Stop your existing phone resource before starting `bc-smartphone` to avoid two phone UIs and conflicting key mappings.
+
+## Installation
+1. Copy the `bc-smartphone` folder into your server's resources folder.
+2. Import `sql/install.sql` into the server database.
+3. Confirm the phone item exists in ox_inventory. A basic item definition is:
+   ```lua
+   ['phone'] = {
+       label = 'Phone',
+       weight = 190,
+       stack = false,
+       close = true,
+       description = 'A BC smartphone'
+   },
+   ```
+4. Add the following to `server.cfg` after dependencies:
+   ```cfg
+   ensure oxmysql
+   ensure ox_lib
+   ensure qb-core
+   ensure ox_inventory
+   ensure bc-smartphone
+   ```
+5. Configure `shared/config.lua`.
+6. Restart the server and use `/phone` or the configured key.
+
+## Important integration notes
+- The V1 call feature is signaling only. It does not yet bridge player voice audio. A voice integration pass is required for live two-way calls (for example, pma-voice).
+- Marketplace is a UI placeholder in V1. Listings, escrow, inventory exchange, and payments should be wired to your actual economy and inventory setup before enabling transactions.
+- Banking is intentionally not exposed in V1; account transfers must be integrated against the server's authoritative banking resource.
+- The service request system stores the request and notifies online members of the configured job. A staff-facing request management UI is a planned follow-up.
+- The camera requires `screenshot-basic`; photos currently live in the open UI session and are not persisted to a cloud/gallery table.
+- Player phone numbers must be populated in `players.charinfo.phone` by your QBCore setup.
+
+## Security
+All player-owned contact/settings queries are scoped to the server's citizen ID. Messages are validated and stored server-side. Never trust client-provided money, inventory, or job permissions when adding marketplace or banking integrations.
+
+## Next integration pass
+1. Confirm the server's exact phone number format and existing phone resource to disable.
+2. Bridge call audio through the installed voice resource.
+3. Add Marketplace listing lifecycle and inventory-safe transfers.
+4. Add service request staff inbox and dispatch actions.
+5. Persist camera images using a configured image upload provider.
+6. Add app-level permissions and notifications.
