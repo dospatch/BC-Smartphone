@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BC Smartphone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="phone" class="phone hidden">
+    <div class="side-button"></div>
+    <section class="screen">
+      <div class="statusbar"><span id="clock">9:41</span><span>● ● ● ▰</span></div>
+      <header class="topbar">
+        <div><small>BC GAMING</small><h1 id="greeting">Good evening</h1></div>
+        <button class="icon-button" id="close">×</button>
+      </header>
+      <section id="home" class="view active">
+        <div class="hero-card">
+          <div class="hero-orb"></div>
+          <span class="eyebrow">YOUR CONNECTED WORLD</span>
+          <h2>Made for your city.</h2>
+          <p id="player-number">Your number · Loading</p>
+        </div>
+        <div class="app-grid" id="app-grid">
+          <button class="app" data-app="phone"><span class="app-icon green">☎</span><small>Phone</small></button>
+          <button class="app" data-app="messages"><span class="app-icon blue">▤</span><small>Messages</small></button>
+          <button class="app" data-app="contacts"><span class="app-icon violet">♙</span><small>Contacts</small></button>
+          <button class="app" data-app="camera"><span class="app-icon slate">◉</span><small>Camera</small></button>
+          <button class="app" data-app="gallery"><span class="app-icon pink">▧</span><small>Gallery</small></button>
+          <button class="app" data-app="gps"><span class="app-icon orange">⌖</span><small>GPS</small></button>
+          <button class="app" data-app="marketplace"><span class="app-icon yellow">▣</span><small>Market</small></button>
+          <button class="app" data-app="services"><span class="app-icon red">✚</span><small>Services</small></button>
+          <button class="app" data-app="settings"><span class="app-icon dark">⚙</span><small>Settings</small></button>
+        </div>
+        <div class="dock"><span>BC</span><span>SMARTPHONE</span><span>V1.0</span></div>
+      </section>
+      <section id="phone-view" class="view">
+        <div class="view-heading"><button class="back">‹</button><h2>Phone</h2></div>
+        <div class="dial-display" id="dial-display">Enter a number</div>
+        <div class="dial-pad">
+          <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>*</button><button>0</button><button>#</button>
+        </div>
+        <button class="primary-call" id="call-button">Call</button>
+        <div id="call-status" class="muted"></div>
+        <div id="incoming-actions" class="hidden"><button class="primary-call" id="answer-call">Answer</button><button class="secondary" id="end-call">End call</button></div>
+      </section>
+      <section id="messages-view" class="view">
+        <div class="view-heading"><button class="back">‹</button><h2>Messages</h2></div>
+        <div class="inline-form"><input id="message-number" placeholder="Phone number"><button id="load-messages">Open</button></div>
+        <div id="message-list" class="message-list"></div>
+        <div class="inline-form"><input id="message-text" maxlength="500" placeholder="Write a message..."><button id="send-message">Send</button></div>
+      </section>
+      <section id="contacts-view" class="view">
+        <div class="view-heading"><button class="back">‹</button><h2>Contacts</h2></div>
+        <div class="inline-form"><input id="contact-name" placeholder="Name"><input id="contact-number" placeholder="Number"><button id="save-contact">＋</button></div>
+        <div id="contact-list" class="stack-list"></div>
+      </section>
+      <section id="camera-view" class="view">
+        <div class="view-heading"><button class="back">‹</button><h2>Camera</h2></div>
+        <div class="camera-panel"><div class="camera-lens">◉</div><p>Capture a moment in the city.</p><button class="primary-call" id="take-photo">Take photo</button></div>
+        <p id="camera-status" class="muted"></p>
+      </section>
+      <section id="gallery-view" class="view">
+        <div class="view-heading"><button class="back">‹</button><h2>Gallery</h2></div>
+        <div id="gallery-grid" class="gallery-grid"><p class="muted">Photos you take will appear here during this session.</p></div>
+      </section>
+      <section id="gps-view" class="view">
+        <div class="view-heading"><button class="back">‹</button><h2>GPS</h2></div>
+        <div class="hero-card"><span class="eyebrow">CITY NAVIGATION</span><h2>Where to?</h2><p>Enter map coordinates to set a waypoint.</p></div>
+        <div class="stack-form"><input id="gps-x" placeholder="X coordinate"><input id="gps-y" placeholder="Y coordinate"><button class="primary-call" id="set-waypoint">Set waypoint</button></div>
+      </section>
+      <section id="marketplace-view" class="view">
+        <div class="view-heading"><button class="back">‹</button><h2>Marketplace</h2></div>
+        <div class="hero-card"><span class="eyebrow">BC MARKETPLACE</span><h2>Buy. Sell. Connect.</h2><p>Marketplace listings can be connected to your server economy in a later integration pass.</p></div>
+        <p class="muted">Listing creation and transactions are intentionally disabled until an inventory and payment provider is configured.</p>
+      </section>
+      <section id="services-view" class="view">
+        <div class="view-heading"><button class="back">‹</button><h2>City services</h2></div>
+        <div class="stack-form">
+          <select id="service-type"><option value="police">Police Department</option><option value="ems">EMS</option><option value="mechanic">Mechanic</option><option value="taxi">Taxi</option></select>
+          <textarea id="service-message" maxlength="500" placeholder="Describe what you need..."></textarea>
+          <button class="primary-call" id="send-service">Request service</button>
+        </div>
+        <p id="service-status" class="muted"></p>
+      </section>
+      <section id="settings-view" class="view">
+        <div class="view-heading"><button class="back">‹</button><h2>Settings</h2></div>
+        <div class="stack-form"><label>Wallpaper<select id="wallpaper"><option value="aurora">BC Aurora</option><option value="midnight">Midnight</option><option value="ember">Ember</option></select></label><label>Ringtone<select id="ringtone"><option value="classic">Classic</option><option value="digital">Digital</option><option value="silent">Silent</option></select></label><button class="primary-call" id="save-settings">Save settings</button></div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
