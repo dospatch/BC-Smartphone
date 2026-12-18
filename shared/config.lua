@@ -8,6 +8,9 @@ Config.RequirePhoneItem = true
 Config.DefaultWallpaper = 'aurora'
 Config.MaxMessageLength = 500
 Config.MaxServiceRequestLength = 500
+Config.CallRingTimeout = 30
+Config.MaxPhotosPerCharacter = 30
+Config.MaxPhotoBytes = 2500000
 
 Config.Apps = {
     phone = true, messages = true, contacts = true, camera = true,
