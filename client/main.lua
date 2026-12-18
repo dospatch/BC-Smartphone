@@ -89,6 +89,7 @@ RegisterNUICallback('setWaypoint', function(data, cb)
 end)
 RegisterNUICallback('saveSettings', function(data, cb)
     QBCore.Functions.TriggerCallback('bc-smartphone:server:saveSettings', function(result)
+        if result and result.ok then notificationsEnabled = data.notifications ~= false end
         cb(result or { ok = false })
     end, data)
 end)
