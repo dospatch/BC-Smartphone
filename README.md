@@ -1,6 +1,6 @@
 # BC-Smartphone
 
-Custom BC Gaming smartphone replacement for FiveM. V1 targets QBCore and uses oxmysql, ox_lib, ox_inventory, and NUI.
+Custom BC Gaming smartphone replacement for FiveM. V1.1 targets QBCore and uses oxmysql, ox_lib, ox_inventory, and NUI.
 
 ## Included in V1
 - Custom BC Gaming phone shell and home screen
@@ -11,7 +11,9 @@ Custom BC Gaming smartphone replacement for FiveM. V1 targets QBCore and uses ox
 - Saved contacts
 - Basic call signaling (ring, answer, hang up)
 - GPS waypoint from coordinates
-- Camera capture through optional `screenshot-basic`
+- Camera capture through optional `screenshot-basic`, persisted per character in SQL (up to 30 photos)
+- Saved notification preference
+- Call ring timeout, busy handling, cancellation, and disconnect cleanup
 - Persistent wallpaper and ringtone settings
 - Job-routed police, EMS, mechanic, and taxi service requests
 - SQL schema and configuration
@@ -57,7 +59,8 @@ This resource is a replacement UI/resource. Stop your existing phone resource be
 - Marketplace is a UI placeholder in V1. Listings, escrow, inventory exchange, and payments should be wired to your actual economy and inventory setup before enabling transactions.
 - Banking is intentionally not exposed in V1; account transfers must be integrated against the server's authoritative banking resource.
 - The service request system stores the request and notifies online members of the configured job. A staff-facing request management UI is a planned follow-up.
-- The camera requires `screenshot-basic`; photos currently live in the open UI session and are not persisted to a cloud/gallery table.
+- The camera requires `screenshot-basic`; captured data-URI images are stored in the `bc_phone_photos` SQL table (up to 30 photos per character). This increases database storage use; back up the table with the rest of your database.
+- Calls still provide signaling only (ring, answer, end, timeout); they do not carry voice audio yet. A voice-provider bridge must be configured for live two-way audio.
 - Player phone numbers must be populated in `players.charinfo.phone` by your QBCore setup.
 
 ## Security
