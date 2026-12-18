@@ -50,20 +50,22 @@ QBCore.Functions.CreateCallback('bc-smartphone:server:getMessages', function(sou
     cb({ ok = true, messages = rows or {} })
 end)
 
-RegisterNetEvent('bc-smartphone:server:sendMessage', function(number, message)
+QBCore.Functions.CreateCallback('bc-smartphone:server:sendMessage', function(source, cb, number, message)
     local src = source
     local Player = getPlayer(src)
     number, message = tostring(number or ''):sub(1, 20), tostring(message or '')
-    if not Player or #message < 1 or #message > Config.MaxMessageLength then return end
+    if not Player or #message < 1 or #message > Config.MaxMessageLength then cb({ ok = false, error = 'Message is empty or too long.' }) return end
     local sender = getPhoneNumber(Player)
-    if not sender or not validPhoneNumber(number) or number == sender then notify(src, 'Enter a valid recipient number.', 'error') return end
+    if not sender or not validPhoneNumber(number) or number == sender then cb({ ok = false, error = 'Enter a valid recipient number.' }) return end
     local receiverId = findOnlineByNumber(number)
     local senderName = (Player.PlayerData.charinfo.firstname or 'Unknown'):sub(1, 80)
     local id = MySQL.insert.await('INSERT INTO bc_phone_messages (sender, receiver, sender_name, message) VALUES (?, ?, ?, ?)', { sender, number, senderName, message })
+    if not id then cb({ ok = false, error = 'Message could not be saved.' }) return end
     if receiverId then
         TriggerClientEvent('bc-smartphone:client:incomingMessage', receiverId, { id = id, sender = sender, receiver = number, sender_name = senderName, message = message })
     end
     TriggerClientEvent('bc-smartphone:client:incomingMessage', src, { id = id, sender = sender, receiver = number, sender_name = senderName, message = message, outgoing = true })
+    cb({ ok = true, id = id, delivered = receiverId ~= nil })
 end)
 
 QBCore.Functions.CreateCallback('bc-smartphone:server:getContacts', function(source, cb)
@@ -243,6 +245,7 @@ QBCore.Functions.CreateCallback('bc-smartphone:server:getMessages', function(sou
     local own = getPhoneNumber(Player)
     if not own or not otherNumber then cb({ ok = false, messages = {} }) return end
     local other = tostring(otherNumber):sub(1, 20)
+    if not validPhoneNumber(other) then cb({ ok = false, messages = {} }) return end
     local rows = MySQL.query.await([[
         SELECT id, sender, receiver, message, created_at
         FROM bc_phone_messages
