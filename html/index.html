@@ -42,7 +42,7 @@
           <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>*</button><button>0</button><button>#</button>
         </div>
         <button class="primary-call" id="call-button">Call</button>
-        <div id="call-status" class="muted"></div>
+        <div id="call-status" class="muted"></div><button class="secondary" id="cancel-call">Cancel call</button>
         <div id="incoming-actions" class="hidden"><button class="primary-call" id="answer-call">Answer</button><button class="secondary" id="end-call">End call</button></div>
       </section>
       <section id="messages-view" class="view">
@@ -63,7 +63,7 @@
       </section>
       <section id="gallery-view" class="view">
         <div class="view-heading"><button class="back">‹</button><h2>Gallery</h2></div>
-        <div id="gallery-grid" class="gallery-grid"><p class="muted">Photos you take will appear here during this session.</p></div>
+        <div id="gallery-grid" class="gallery-grid"><p class="muted">Your saved photos will appear here.</p></div>
       </section>
       <section id="gps-view" class="view">
         <div class="view-heading"><button class="back">‹</button><h2>GPS</h2></div>
@@ -86,7 +86,7 @@
       </section>
       <section id="settings-view" class="view">
         <div class="view-heading"><button class="back">‹</button><h2>Settings</h2></div>
-        <div class="stack-form"><label>Wallpaper<select id="wallpaper"><option value="aurora">BC Aurora</option><option value="midnight">Midnight</option><option value="ember">Ember</option></select></label><label>Ringtone<select id="ringtone"><option value="classic">Classic</option><option value="digital">Digital</option><option value="silent">Silent</option></select></label><button class="primary-call" id="save-settings">Save settings</button></div>
+        <div class="stack-form"><label class="toggle-row">Notifications <input id="notifications" type="checkbox" checked></label><label>Wallpaper<select id="wallpaper"><option value="aurora">BC Aurora</option><option value="midnight">Midnight</option><option value="ember">Ember</option></select></label><label>Ringtone<select id="ringtone"><option value="classic">Classic</option><option value="digital">Digital</option><option value="silent">Silent</option></select></label><button class="primary-call" id="save-settings">Save settings</button></div>
       </section>
     </section>
   </main>
