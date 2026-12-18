@@ -1,6 +1,7 @@
 local QBCore = exports['qb-core']:GetCoreObject()
 local isOpen = false
 local PlayerData = {}
+local notificationsEnabled = true
 
 local function hasPhone()
     if not Config.RequirePhoneItem then return true end
@@ -18,7 +19,9 @@ local function setPhone(state)
     SendNUIMessage({ action = state and 'open' or 'close' })
     if state then
         QBCore.Functions.TriggerCallback('bc-smartphone:server:getBootstrap', function(data)
-            SendNUIMessage({ action = 'bootstrap', data = data or {} })
+            data = data or {}
+            notificationsEnabled = not data.settings or tonumber(data.settings.notifications or 1) == 1
+            SendNUIMessage({ action = 'bootstrap', data = data })
         end)
     end
 end
@@ -36,13 +39,13 @@ end)
 
 RegisterNetEvent('bc-smartphone:client:incomingMessage', function(message)
     SendNUIMessage({ action = 'incomingMessage', data = message })
-    if not isOpen then
+    if not isOpen and notificationsEnabled then
         lib.notify({ title = 'New message', description = ('From %s'):format(message.sender_name or message.sender), type = 'inform' })
     end
 end)
 RegisterNetEvent('bc-smartphone:client:incomingCall', function(data)
     SendNUIMessage({ action = 'incomingCall', data = data })
-    lib.notify({ title = 'Incoming call', description = ('Call from %s'):format(data.from), type = 'inform' })
+    if notificationsEnabled then lib.notify({ title = 'Incoming call', description = ('Call from %s'):format(data.from), type = 'inform' }) end
 end)
 RegisterNetEvent('bc-smartphone:client:callEnded', function() SendNUIMessage({ action = 'callEnded' }) end)
 RegisterNetEvent('bc-smartphone:client:callStatus', function(data) SendNUIMessage({ action = 'callStatus', data = data }) end)
@@ -90,13 +93,20 @@ RegisterNUICallback('saveSettings', function(data, cb)
     end, data)
 end)
 RegisterNUICallback('takePhoto', function(_, cb)
-    if GetResourceState('screenshot-basic') ~= 'started' then
-        cb({ ok = false, error = 'screenshot-basic is not installed.' })
-        return
-    end
+    if GetResourceState('screenshot-basic') ~= 'started' then cb({ ok = false, error = 'screenshot-basic is not installed.' }) return end
     exports['screenshot-basic']:requestScreenshot(function(image)
-        cb({ ok = true, image = image })
+        QBCore.Functions.TriggerCallback('bc-smartphone:server:savePhoto', function(result)
+            result = result or { ok = false }
+            if result.ok then result.image = image end
+            cb(result)
+        end, image)
     end)
+end)
+RegisterNUICallback('getPhotos', function(_, cb)
+    QBCore.Functions.TriggerCallback('bc-smartphone:server:getPhotos', function(result) cb(result or { ok = false, photos = {} }) end)
+end)
+RegisterNUICallback('deletePhoto', function(data, cb)
+    QBCore.Functions.TriggerCallback('bc-smartphone:server:deletePhoto', function(result) cb(result or { ok = false }) end, data.id)
 end)
 
 CreateThread(function() PlayerData = QBCore.Functions.GetPlayerData() or {} end)
