@@ -44,6 +44,7 @@ RegisterNetEvent('bc-smartphone:client:incomingMessage', function(message)
     end
 end)
 RegisterNetEvent('bc-smartphone:client:incomingCall', function(data)
+    if not isOpen then setPhone(true) end
     SendNUIMessage({ action = 'incomingCall', data = data })
     if notificationsEnabled then lib.notify({ title = 'Incoming call', description = ('Call from %s'):format(data.from), type = 'inform' }) end
 end)
