@@ -5,7 +5,7 @@ lua54 'yes'
 name 'bc-smartphone'
 author 'BC Gaming'
 description 'Custom BC Gaming smartphone replacement for QBCore'
-version '1.0.0'
+version '1.1.0'
 
 ui_page 'html/index.html'
 
