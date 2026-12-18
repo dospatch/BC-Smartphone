@@ -42,3 +42,13 @@ CREATE TABLE IF NOT EXISTS `bc_phone_service_requests` (
   PRIMARY KEY (`id`),
   INDEX `idx_phone_service_status` (`status`, `service`)
 );
+
+
+CREATE TABLE IF NOT EXISTS `bc_phone_photos` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `citizenid` VARCHAR(50) NOT NULL,
+  `image` MEDIUMTEXT NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `idx_bc_phone_photos_citizen` (`citizenid`, `id`)
+);
