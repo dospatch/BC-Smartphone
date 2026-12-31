@@ -24,6 +24,7 @@ Required and started before this resource:
 - `ox_lib`
 - `oxmysql`
 - `ox_inventory`
+- `pma-voice` (for live two-way phone calls; start it before `bc-smartphone`)
 
 Optional:
 - `screenshot-basic` for camera capture
@@ -55,12 +56,11 @@ This resource is a replacement UI/resource. Stop your existing phone resource be
 6. Restart the server and use `/phone` or the configured key.
 
 ## Important integration notes
-- The V1 call feature is signaling only. It does not yet bridge player voice audio. A voice integration pass is required for live two-way calls (for example, pma-voice).
+- Live phone calls use the existing pma-voice call channel. The server assigns both players to the same private call channel when a call is answered and removes them when it ends, times out, or a player disconnects. Set `Config.UsePmaVoice = false` only if you intentionally want signaling-only calls.
 - Marketplace is a UI placeholder in V1. Listings, escrow, inventory exchange, and payments should be wired to your actual economy and inventory setup before enabling transactions.
 - Banking is intentionally not exposed in V1; account transfers must be integrated against the server's authoritative banking resource.
 - The service request system stores the request and notifies online members of the configured job. A staff-facing request management UI is a planned follow-up.
 - The camera requires `screenshot-basic`; captured data-URI images are stored in the `bc_phone_photos` SQL table (up to 30 photos per character). This increases database storage use; back up the table with the rest of your database.
-- Calls still provide signaling only (ring, answer, end, timeout); they do not carry voice audio yet. A voice-provider bridge must be configured for live two-way audio.
 - Player phone numbers must be populated in `players.charinfo.phone` by your QBCore setup.
 
 ## Security
