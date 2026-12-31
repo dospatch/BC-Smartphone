@@ -24,3 +24,7 @@ Config.ServiceJobs = {
     taxi = { label = 'Taxi', job = 'taxi' }
 }
 Config.MarketplaceCategories = { 'Vehicles', 'Housing', 'Electronics', 'Services', 'Other' }
+
+
+-- Enable live two-way phone calls through the installed pma-voice resource.
+Config.UsePmaVoice = true
