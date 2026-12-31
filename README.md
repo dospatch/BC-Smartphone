@@ -50,6 +50,7 @@ This resource is a replacement UI/resource. Stop your existing phone resource be
    ensure ox_lib
    ensure qb-core
    ensure ox_inventory
+   ensure pma-voice
    ensure bc-smartphone
    ```
 5. Configure `shared/config.lua`.
