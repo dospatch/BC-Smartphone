@@ -5,6 +5,9 @@ Custom BC Gaming smartphone replacement for FiveM. V1.2 targets QBCore and uses 
 ## Included in V1
 - Custom BC Gaming phone shell and home screen
 - `/phone` command and configurable key mapping
+- Unique phone-number assignment for characters with no existing QBCore phone number; existing numbers are preserved
+- In-hand phone prop and pull-out/put-away animation when opening and closing
+- ox_inventory item-use export for opening the phone directly from inventory
 - Phone item requirement through ox_inventory
 - QBCore character phone number display
 - SMS between online players with persisted message history
@@ -41,7 +44,8 @@ This resource is a replacement UI/resource. Stop your existing phone resource be
        weight = 190,
        stack = false,
        close = true,
-       description = 'A BC smartphone'
+       description = 'A BC smartphone',
+       client = { export = 'bc-smartphone.usePhone' }
    },
    ```
 4. Add the following to `server.cfg` after dependencies:
@@ -62,7 +66,8 @@ This resource is a replacement UI/resource. Stop your existing phone resource be
 - Banking is intentionally not exposed in V1; account transfers must be integrated against the server's authoritative banking resource.
 - The service request system stores the request and notifies online members of the configured job. A staff-facing request management UI is a planned follow-up.
 - The camera requires `screenshot-basic`; captured data-URI images are stored in the `bc_phone_photos` SQL table (up to 30 photos per character). This increases database storage use; back up the table with the rest of your database.
-- Player phone numbers must be populated in `players.charinfo.phone` by your QBCore setup.
+- If `players.charinfo.phone` is empty, BC-Smartphone assigns a unique seven-digit number and saves it back to the QBCore `players.charinfo` JSON. Existing character numbers are preserved.
+- For inventory interaction, add `client = { export = 'bc-smartphone.usePhone' }` to the existing `phone` item definition in ox_inventory. Do not create a duplicate item entry.
 
 ## Security
 All player-owned contact/settings queries are scoped to the server's citizen ID. Messages are validated and stored server-side. Never trust client-provided money, inventory, or job permissions when adding marketplace or banking integrations.
