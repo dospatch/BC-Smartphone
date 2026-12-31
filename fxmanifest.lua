@@ -33,5 +33,6 @@ dependencies {
     'qb-core',
     'ox_lib',
     'oxmysql',
-    'ox_inventory'
+    'ox_inventory',
+    'pma-voice'
 }
