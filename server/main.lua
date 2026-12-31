@@ -9,7 +9,36 @@ end
 local function getPlayer(src) return QBCore.Functions.GetPlayer(src) end
 local function getPhoneNumber(Player)
     local number = Player and Player.PlayerData and Player.PlayerData.charinfo and Player.PlayerData.charinfo.phone
-    return number and tostring(number) or nil
+    return number and tostring(number) ~= '' and tostring(number) or nil
+end
+
+-- Keep an existing QBCore character number; only assign one when the field is empty.
+local function ensurePhoneNumber(Player)
+    local existing = getPhoneNumber(Player)
+    if existing then return existing end
+    if not Player or not Player.PlayerData or not Player.PlayerData.citizenid then return nil end
+
+    for attempt = 1, 60 do
+        local candidate = ('%07d'):format(math.random(0, 9999999))
+        local owner = MySQL.scalar.await(
+            "SELECT citizenid FROM players WHERE JSON_UNQUOTE(JSON_EXTRACT(charinfo, '$.phone')) = ? LIMIT 1",
+            { candidate }
+        )
+        if not owner then
+            local charinfo = Player.PlayerData.charinfo or {}
+            charinfo.phone = candidate
+            local updated = MySQL.update.await(
+                "UPDATE players SET charinfo = JSON_SET(COALESCE(charinfo, '{}'), '$.phone', ?) WHERE citizenid = ?",
+                { candidate, Player.PlayerData.citizenid }
+            )
+            if updated and updated > 0 then
+                Player.Functions.SetPlayerData('charinfo', charinfo)
+                return candidate
+            end
+        end
+    end
+    print(('[bc-smartphone] Could not assign a unique phone number to citizen %s after 60 attempts.'):format(Player.PlayerData.citizenid))
+    return nil
 end
 local function findOnlineByNumber(number)
     number = tostring(number or '')
@@ -43,7 +72,7 @@ QBCore.Functions.CreateCallback('bc-smartphone:server:getBootstrap', function(so
     cb({
         player = {
             name = (Player.PlayerData.charinfo.firstname or '') .. ' ' .. (Player.PlayerData.charinfo.lastname or ''),
-            number = getPhoneNumber(Player) or 'Not assigned'
+            number = ensurePhoneNumber(Player) or 'Not assigned'
         },
         settings = settings or { wallpaper = Config.DefaultWallpaper, ringtone = 'classic', notifications = 1 },
         apps = Config.Apps
