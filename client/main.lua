@@ -2,6 +2,36 @@ local QBCore = exports['qb-core']:GetCoreObject()
 local isOpen = false
 local PlayerData = {}
 local notificationsEnabled = true
+local phoneProp = nil
+local phoneAnimDict = 'cellphone@'
+local phoneAnimName = 'cellphone_text_in'
+
+local function playPhoneAnimation()
+    local ped = PlayerPedId()
+    RequestAnimDict(phoneAnimDict)
+    local timeout = GetGameTimer() + 5000
+    while not HasAnimDictLoaded(phoneAnimDict) and GetGameTimer() < timeout do Wait(10) end
+    if HasAnimDictLoaded(phoneAnimDict) then
+        TaskPlayAnim(ped, phoneAnimDict, phoneAnimName, 3.0, -3.0, -1, 49, 0, false, false, false)
+    end
+    local model = joaat('prop_npc_phone_02')
+    RequestModel(model)
+    timeout = GetGameTimer() + 5000
+    while not HasModelLoaded(model) and GetGameTimer() < timeout do Wait(10) end
+    if HasModelLoaded(model) then
+        phoneProp = CreateObject(model, 0.0, 0.0, 0.0, true, true, false)
+        AttachEntityToEntity(phoneProp, ped, GetPedBoneIndex(ped, 28422), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, true, true, false, true, 1, true)
+        SetModelAsNoLongerNeeded(model)
+    end
+end
+
+local function stopPhoneAnimation()
+    local ped = PlayerPedId()
+    StopAnimTask(ped, phoneAnimDict, phoneAnimName, 1.0)
+    ClearPedSecondaryTask(ped)
+    if phoneProp and DoesEntityExist(phoneProp) then DeleteEntity(phoneProp) end
+    phoneProp = nil
+end
 
 local function hasPhone()
     if not Config.RequirePhoneItem then return true end
@@ -15,6 +45,11 @@ local function setPhone(state)
         return
     end
     isOpen = state
+    if state then
+        playPhoneAnimation()
+    else
+        stopPhoneAnimation()
+    end
     SetNuiFocus(state, state)
     SendNUIMessage({ action = state and 'open' or 'close' })
     if state then
@@ -29,6 +64,10 @@ end
 RegisterCommand(Config.OpenCommand, function() setPhone(not isOpen) end, false)
 RegisterKeyMapping(Config.OpenCommand, 'Open BC Smartphone', 'keyboard', Config.OpenKey)
 
+-- ox_inventory item interaction: set the phone item's client.export to 'bc-smartphone.usePhone'.
+exports('usePhone', function()
+    if not isOpen then setPhone(true) end
+end)
 RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
     PlayerData = QBCore.Functions.GetPlayerData()
 end)
