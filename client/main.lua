@@ -68,7 +68,13 @@ end
 RegisterCommand(Config.OpenCommand, function() setPhone(not isOpen) end, false)
 RegisterKeyMapping(Config.OpenCommand, 'Open BC Smartphone', 'keyboard', Config.OpenKey)
 
--- ox_inventory item interaction: set the phone item's client.export to 'bc-smartphone.usePhone'.
+-- ox_inventory item interaction. Use a client event so ox_inventory does not need
+-- to resolve a runtime export while loading its shared item definitions.
+RegisterNetEvent('bc-smartphone:client:usePhone', function()
+    if not isOpen then setPhone(true) end
+end)
+
+-- Keep the export available for other resources that may call it directly.
 exports('usePhone', function()
     if not isOpen then setPhone(true) end
 end)
