@@ -27,6 +27,10 @@ end
 
 local function stopPhoneAnimation()
     local ped = PlayerPedId()
+    if HasAnimDictLoaded(phoneAnimDict) then
+        TaskPlayAnim(ped, phoneAnimDict, 'cellphone_text_out', 3.0, -3.0, 400, 49, 0, false, false, false)
+        Wait(250)
+    end
     StopAnimTask(ped, phoneAnimDict, phoneAnimName, 1.0)
     ClearPedSecondaryTask(ped)
     if phoneProp and DoesEntityExist(phoneProp) then DeleteEntity(phoneProp) end
@@ -151,5 +155,8 @@ end)
 
 CreateThread(function() PlayerData = QBCore.Functions.GetPlayerData() or {} end)
 AddEventHandler('onResourceStop', function(resource)
-    if resource == GetCurrentResourceName() then SetNuiFocus(false, false) end
+    if resource == GetCurrentResourceName() then
+        SetNuiFocus(false, false)
+        stopPhoneAnimation()
+    end
 end)
