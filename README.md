@@ -1,6 +1,6 @@
 # BC-Smartphone
 
-Custom BC Gaming smartphone replacement for FiveM. V1.1 targets QBCore and uses oxmysql, ox_lib, ox_inventory, and NUI.
+Custom BC Gaming smartphone replacement for FiveM. V1.2 targets QBCore and uses oxmysql, ox_lib, ox_inventory, and NUI.
 
 ## Included in V1
 - Custom BC Gaming phone shell and home screen
