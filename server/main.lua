@@ -144,6 +144,8 @@ RegisterNetEvent('bc-smartphone:server:answerCall', function()
     local callerVoiceOk = setCallVoice(src, call.token)
     local receiverVoiceOk = setCallVoice(call.peer, call.token)
     if not callerVoiceOk or not receiverVoiceOk then
+        clearCallVoice(src)
+        clearCallVoice(call.peer)
         notify(src, 'Call connected, but voice audio is unavailable. Check that pma-voice is started.', 'error')
         notify(call.peer, 'Call connected, but voice audio is unavailable. Check that pma-voice is started.', 'error')
     end
@@ -235,4 +237,11 @@ QBCore.Functions.CreateCallback('bc-smartphone:server:saveSettings', function(so
         ON DUPLICATE KEY UPDATE wallpaper = VALUES(wallpaper), ringtone = VALUES(ringtone), notifications = VALUES(notifications)
     ]], { Player.PlayerData.citizenid, wallpaper, ringtone, notifications })
     cb({ ok = true })
+end)
+
+AddEventHandler('onResourceStop', function(resource)
+    if resource ~= GetCurrentResourceName() then return end
+    for playerId in pairs(ActiveCalls) do
+        clearCallVoice(playerId)
+    end
 end)
